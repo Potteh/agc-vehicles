@@ -11,6 +11,7 @@ RegisterCommand('supcheck',function()
         report('agcsup not registered. Check resource startup and vehicles.meta.')
         return
     end
+    print('[agcsup 0.5] Requesting model without spawning')
     RequestModel(model)
     local start = GetGameTimer()
     while not HasModelLoaded(model) and GetGameTimer()-start < 10000 do Wait(50) end
