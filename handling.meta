@@ -1,9 +1,8 @@
-<?xml version="1.0" encoding="UTF-8"?>
-
+<?xml version='1.0' encoding='utf-8'?>
 <CHandlingDataMgr>
   <HandlingData>
     <Item type="CHandlingData">
-      <handlingName>CyberTruckV</handlingName>
+      <handlingName>AGCSUP</handlingName>
       <fMass value="2100.000000" />
       <fInitialDragCoeff value="11.25000" />
       <fPercentSubmerged value="85.000000" />

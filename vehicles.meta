@@ -1,13 +1,13 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <CVehicleModelInfo__InitDataList>
   <residentTxd>vehshare</residentTxd>
   <residentAnims />
   <InitDatas>
  	<Item>
-      <modelName>CyberTruckV</modelName>
-      <txdName>CyberTruckV</txdName>
-      <handlingId>CyberTruckV</handlingId>
-      <gameName>CyberTruck</gameName>
+      <modelName>agcsup</modelName>
+      <txdName>agcsup</txdName>
+      <handlingId>AGCSUP</handlingId>
+      <gameName>AGCSUP</gameName>
       <vehicleMakeName>Tesla</vehicleMakeName>
       <expressionDictName>null</expressionDictName>
       <expressionName>null</expressionName>
@@ -55,9 +55,9 @@
       <shouldUseCinematicViewMode value="true" />
       <shouldCameraTransitionOnClimbUpDown value="false" />
       <shouldCameraIgnoreExiting value="false" />
-      <AllowPretendOccupants value="true" />
-      <AllowJoyriding value="true" />
-      <AllowSundayDriving value="true" />
+      <AllowPretendOccupants value="false" />
+      <AllowJoyriding value="false" />
+      <AllowSundayDriving value="false" />
       <AllowBodyColorMapping value="true" />
       <wheelScale value="0.303500" />
       <wheelScaleRear value="0.303500" />
@@ -90,11 +90,11 @@
       <frequency value="50" />
       <swankness>SWANKNESS_2</swankness>
       <maxNum value="50" />
-      <flags>FLAG_DISABLE_THROUGH_WINDSCREEN FLAG_AVERAGE_CAR FLAG_IS_ELECTRIC</flags>
+      <flags>FLAG_DISABLE_THROUGH_WINDSCREEN FLAG_IS_ELECTRIC FLAG_LAW_ENFORCEMENT FLAG_EMERGENCY_SERVICE FLAG_NO_RESPRAY FLAG_DONT_SPAWN_IN_CARGEN</flags>
       <type>VEHICLE_TYPE_CAR</type>
       <plateType>VPT_BACK_PLATES</plateType>
       <dashboardType>VDT_BANSHEE</dashboardType>
-      <vehicleClass>VC_OFF_ROAD</vehicleClass>
+      <vehicleClass>VC_EMERGENCY</vehicleClass>
       <wheelType>VWT_OFFROAD</wheelType>
       <trailers />
       <additionalTrailers />
