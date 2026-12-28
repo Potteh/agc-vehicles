@@ -1,5 +1,21 @@
-# SASP Supervisor S-01 | v0.6.0 staging
-VVS CyberTruckV base, AGC police conversion. Retain the original creator credit. The civilian model was confirmed working on Qbox. The police version still requires in-game validation.
+# SASP Supervisor S-01 | v0.7.0
+VVS CyberTruckV base with AGC police conversion. Vehicle assets are unchanged from the working 0.6.0 conversion. Lighting has passed simulated Lua tests and needs a two-client test on FiveM.
+
+## Supplemental lighting
+Turn on the normal vehicle siren switch. The driver selects a pattern with /suppattern followed by a name, or cycles with /suppattern alone. An optional binding is available in FiveM key bindings under SASP. No key is assigned by default.
+
+| Name | Effect |
+|---|---|
+| response | Default alternating double pulses on roof and grille, with opposite rear pulses |
+| pursuit | Alternating roof segments and staggered grille and rear lights |
+| scene | Dim steady roof with slow rear alternating pulses |
+| rear | Only rear supplemental lamps flash |
+| off | Disable the added effects on this vehicle |
+
+The server checks the driver seat and model. The pattern follows the networked vehicle via OneSync state. Normal siren audio and stock lighting are independent. Rear and off only affect the custom lights. /supvisuals toggles all extra SASP effects for the local player and remembers that preference. Flashing lights are enabled by default.
+
+## Updating from v0.6.0
+With the resource stopped, run git pull --ff-only origin sasp-vvs in the existing agc-sasp checkout. Run sha256sum -c SHA256SUMS. If models are missing run sh assemble.sh. Start agc-sasp. No Qbox or server.cfg edits are needed for an existing installation. On a test server, verify two clients see matching patterns, passenger commands are refused, and turning the siren off clears the added lights. The previous working commit is c5da42bda0060c8d88503e9e4f9f7468585e6d3b.
 
 ![Studio approximation of both sides](preview.jpg)
 
