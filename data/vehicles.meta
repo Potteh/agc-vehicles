@@ -1,12 +1,12 @@
 <CVehicleModelInfo__InitDataList>
 <residentTxd>vehshare</residentTxd><residentAnims/>
 <InitDatas><Item>
-<modelName>agcsup</modelName><txdName>agcsup</txdName><handlingId>AGCSUP</handlingId>
+<modelName>agcsup</modelName><txdName>agcsup</txdName><handlingId>GRANGER</handlingId>
 <gameName>AGCSUP</gameName><vehicleMakeName>AGC</vehicleMakeName>
 <expressionDictName>null</expressionDictName><expressionName>null</expressionName>
 <animConvRoofDictName>null</animConvRoofDictName><animConvRoofName>null</animConvRoofName><animConvRoofWindowsAffected/>
-<ptfxAssetName>null</ptfxAssetName><audioNameHash>NEON</audioNameHash>
-<layout>LAYOUT_STANDARD</layout><coverBoundOffsets>POLICE_COVER_OFFSET_INFO</coverBoundOffsets>
+<ptfxAssetName>null</ptfxAssetName><audioNameHash>GRANGER</audioNameHash>
+<layout>LAYOUT_STANDARD</layout><coverBoundOffsets>STD_COVER_OFFSET_INFO</coverBoundOffsets>
 <explosionInfo>EXPLOSION_INFO_DEFAULT</explosionInfo><scenarioLayout/>
 <cameraName>DEFAULT_FOLLOW_VEHICLE_CAMERA</cameraName><aimCameraName>DEFAULT_THIRD_PERSON_VEHICLE_AIM_CAMERA</aimCameraName>
 <bonnetCameraName>VEHICLE_BONNET_CAMERA_STANDARD</bonnetCameraName><povCameraName>DEFAULT_POV_CAMERA</povCameraName>
@@ -22,9 +22,9 @@
 <minSeatHeight value="0.8"/><identicalModelSpawnDistance value="20"/><maxNumOfSameColor value="1"/>
 <defaultBodyHealth value="1000"/><pretendOccupantsScale value="1"/><visibleSpawnDistScale value="1"/>
 <trackerPathWidth value="2"/><weaponForceMult value="1"/><frequency value="0"/><swankness>SWANKNESS_3</swankness><maxNum value="1"/>
-<flags>FLAG_LAW_ENFORCEMENT FLAG_EMERGENCY_SERVICE FLAG_NO_RESPRAY FLAG_ELECTRIC FLAG_DONT_SPAWN_IN_CARGEN</flags>
-<type>VEHICLE_TYPE_CAR</type><plateType>VPT_NONE</plateType><dashboardType>VDT_SPORT</dashboardType>
-<vehicleClass>VC_EMERGENCY</vehicleClass><wheelType>VWT_SUV</wheelType>
+<flags>FLAG_DONT_SPAWN_IN_CARGEN</flags>
+<type>VEHICLE_TYPE_CAR</type><plateType>VPT_BACK_PLATES</plateType><dashboardType>VDT_CAVALCADE</dashboardType>
+<vehicleClass>VC_SUV</vehicleClass><wheelType>VWT_SUV</wheelType>
 <trailers/><additionalTrailers/><drivers/><extraIncludes/><doorsWithCollisionWhenClosed/><driveableDoors/>
 <bumpersNeedToCollideWithMap value="false"/><needsRopeTexture value="false"/><requiredExtras/>
 <rewards/><cinematicPartCamera/><NmBraceOverrideSet/><buoyancySphereOffset x="0" y="0" z="0"/><buoyancySphereSizeScale value="1"/><pOverrideRagdollThreshold type="NULL"/>
