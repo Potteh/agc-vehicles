@@ -28,7 +28,7 @@ local function modeOf(v)
     return SaspValid(mode) and mode or 'response'
 end
 RegisterNetEvent('agc_sasp:confirmed',function(mode)
-    if SaspValid(mode) then report('SASP pattern: '..mode..' | Uses vehicle siren switch') end
+    if SaspValid(mode) then report('SASP pattern: '..mode..' | E = siren | /suplights on = silent') end
 end)
 RegisterCommand('suppattern',function(_,args)
     local ped=PlayerPedId()
@@ -48,29 +48,41 @@ RegisterCommand('suppattern',function(_,args)
 end,false)
 RegisterKeyMapping('suppattern','SASP | Cycle supplemental lights','keyboard','')
 local hidden=GetResourceKvpInt('hideSaspEffects')==1
-RegisterCommand('supvisuals',function()
-    hidden=not hidden
+RegisterNetEvent('agc_sasp:switched',function(value)
+    report('SASP: '..value..(hidden and ' | /supvisuals on to show lights' or ''))
+end)
+RegisterCommand('supvisuals',function(_,args)
+    local arg=args and args[1]
+    if arg=='on' then hidden=false elseif arg=='off' then hidden=true else hidden=not hidden end
     SetResourceKvpInt('hideSaspEffects',hidden and 1 or 0)
     report(hidden and 'Extra SASP lighting hidden locally' or 'Extra SASP lighting visible locally')
 end,false)
 
+RegisterCommand('supstatus',function()
+    local v=GetVehiclePedIsIn(PlayerPedId(),false)
+    if v==0 or GetEntityModel(v)~=model then return report('Enter agcsup first.') end
+    report(('0.7.1 | %s | %s | hidden=%s | native=%s'):format(SaspControl(v),modeOf(v),tostring(hidden),tostring(IsVehicleSirenOn(v))))
+end,false)
 local nearby={}
 CreateThread(function()
     while true do
-        local nextList={}
-        if not hidden then
-            local pos=GetEntityCoords(PlayerPedId())
-            for _,v in ipairs(GetGamePool('CVehicle')) do
-                if GetEntityModel(v)==model then
-                    local distance=#(pos-GetEntityCoords(v))
-                    if distance<110 then
-                        nextList[#nextList+1]={v=v,mode=modeOf(v),close=distance<48}
+        local nextList,audio={},{}
+        local pos=GetEntityCoords(PlayerPedId())
+        for _,v in ipairs(GetGamePool('CVehicle')) do
+            if DoesEntityExist(v) and GetEntityModel(v)==model then
+                local distance=#(pos-GetEntityCoords(v))
+                if distance<160 then
+                    local control=SaspControl(v)
+                    if control=='on' then audio[v]=true end
+                    if not hidden and distance<110 and control~='off' then
+                        nextList[#nextList+1]={v=v,mode=modeOf(v),manual=control~='auto',close=distance<48}
                     end
                 end
             end
         end
         nearby=nextList
-        Wait(350)
+        SaspAudio(audio)
+        Wait(200)
     end
 end)
 
@@ -106,7 +118,7 @@ CreateThread(function()
             local ms=GetNetworkTimeAccurate()
             for _,item in ipairs(nearby) do
                 local v=item.v
-                if item.mode~='off' and DoesEntityExist(v) and GetEntityModel(v)==model and IsVehicleSirenOn(v) then
+                if item.mode~='off' and DoesEntityExist(v) and GetEntityModel(v)==model and (item.manual or IsVehicleSirenOn(v)) then
                     active=true
                     flash(v,-1,item.mode,ms,item.close)
                     flash(v,1,item.mode,ms,item.close)

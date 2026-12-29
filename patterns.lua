@@ -11,6 +11,10 @@ function SaspPhase(mode,ms,side)
     local function turn(period)
         return (ms+(side==1 and period//2 or 0))%period
     end
+    if mode=="response" then
+        local on=turn(640)<320 and ms%160<105
+        return on and 31 or 0,on,on,1
+    end
     if mode=='rear' then
         local p=turn(1200)
         return 0,false,p<170 or (p>=285 and p<455),0.72
@@ -24,4 +28,9 @@ function SaspPhase(mode,ms,side)
     local p=turn(1200)
     local on=p<160 or (p>=260 and p<420)
     return on and 31 or 0,on,p>=600 and p<990,0.85
+end
+
+SaspSwitch='agcSaspSwitch'
+function SaspSwitchValid(value)
+    return value=='on' or value=='silent' or value=='off' or value=='auto'
 end
