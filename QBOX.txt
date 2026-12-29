@@ -1,13 +1,26 @@
-Back up qbx_core/shared/vehicles.lua. Insert this entry inside the existing vehicle table. If agcsup already exists, update that entry instead. Restart the staging server. This is a manual edit. No core files are overwritten by the resource.
+2018 Dodge Durango SRT | SASP slicktops
+Base model by Alex9581, v1.2b Legacy. AGC police conversion.
+Use subject to the original creator's terms. Keep this resource private.
 
-agcsup = {
-    name = 'Cybertruck Supervisor S-01',
-    brand = 'Tesla',
-    model = 'agcsup',
-    price = 95000,
-    category = 'emergency',
-    type = 'automobile',
-    hash = `agcsup`,
-},
+1. Extract agc-durango directly into your server's resources directory.
+2. In qbx_core/shared/vehicles.lua add these rows inside the vehicle table
+   if missing. Match your local table format. Prices are placeholders.
 
-The price is a placeholder. Check dealership filters before deployment.
+saspdur = {name='Durango SRT State Police',brand='Dodge',model='saspdur',price=85000,category='emergency',type='automobile',hash=`saspdur`},
+ucdur = {name='Durango SRT Unmarked',brand='Dodge',model='ucdur',price=85000,category='emergency',type='automobile',hash=`ucdur`},
+
+3. Add ensure agc-durango after ensure qbx_core in server.cfg.
+   Restart your test server with OneSync enabled. Run durregistry in the
+   server console. Check both models report automobile.
+4. In game run /durcheck saspdur and /durcheck ucdur to test streaming
+   before /car saspdur and /car ucdur. Use black paint and livery index 0.
+5. E or /dursiren toggles lights with siren. /durhorn sounds the horn.
+   /durlights on gives silent lights. /durlights off stops them.
+   /durpattern response | pursuit | scene | rear | off selects a pattern.
+   /durstatus prints state. /durvisuals on restores local effects.
+   Avoid other siren controllers capturing E on these models.
+
+Both models use scripted glass and grille lighting, no roof bar or external
+ELS requirement. Original handling, engine sound and stock geometry retained.
+Optional tuning parts are excluded. Test with a second player for sync and
+check night alignment before production. No live FiveM testing performed.

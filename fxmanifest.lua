@@ -1,9 +1,11 @@
 fx_version 'cerulean'
 game 'gta5'
-version '0.5.1'
-author 'AGC'
-files {'data/*.meta'}
-data_file 'VEHICLE_METADATA_FILE' 'data/vehicles.meta'
-data_file 'VEHICLE_VARIATION_FILE' 'data/carvariations.meta'
+author 'Alex9581 (base Durango), AGC (police conversion)'
+version '1.0.0'
+files { 'vehicles.meta', 'handling.meta', 'carvariations.meta' }
+data_file 'HANDLING_FILE' 'handling.meta'
+data_file 'VEHICLE_METADATA_FILE' 'vehicles.meta'
+data_file 'VEHICLE_VARIATION_FILE' 'carvariations.meta'
+shared_script 'patterns.lua'
 client_script 'client.lua'
-server_script 'server.lua'
+server_script 'registry.lua'
