@@ -1,4 +1,87 @@
-local model = joaat('agcsup')
+local model=joaat('agcsup')
+local sounds={}
+local function driverCar()
+    local ped=PlayerPedId()
+    local v=GetVehiclePedIsIn(ped,false)
+    if v~=0 and GetEntityModel(v)==model and GetPedInVehicleSeat(v,-1)==ped then return v end
+end
+local function SaspControl(v)
+    local data=Entity(v).state[SaspSwitch]
+    if type(data)~='table' or not SaspSwitchValid(data.value) then return 'auto' end
+    local ped=GetPedInVehicleSeat(v,-1)
+    if ped==0 or not IsPedAPlayer(ped) then return 'auto' end
+    local player=NetworkGetPlayerIndexFromPed(ped)
+    if player<0 or GetPlayerServerId(player)~=data.driver then return 'auto' end
+    return data.value
+end
+local function switch(value)
+    local v=driverCar()
+    if not v then return end
+    if not value then value=SaspControl(v)=='on' and 'off' or 'on' end
+    TriggerServerEvent('agc_sasp:switch',value)
+end
+RegisterCommand('supsiren',function() switch() end,false)
+RegisterCommand('suplights',function(_,args)
+    local v=driverCar()
+    if not v then return end
+    local mode=(args[1] or 'on'):lower()
+    if mode=='on' then switch('silent')
+    elseif mode=='auto' or mode=='off' then switch(mode)
+    else print('[agcsup] /suplights on | off | auto') end
+end,false)
+RegisterCommand('suphorn',function()
+    local v=driverCar()
+    if v then StartVehicleHorn(v,400,joaat('HELDDOWN'),false) end
+end,false)
+
+CreateThread(function()
+    while true do
+        local v=driverCar()
+        if v then
+            DisableControlAction(0,86,true)
+            if IsDisabledControlJustPressed(0,86) and not IsPauseMenuActive() and not IsNuiFocused() then
+                switch()
+            end
+        end
+        Wait(v and 0 or 200)
+    end
+end)
+local function stop(v)
+    local id=sounds[v]
+    if id then StopSound(id) ReleaseSoundId(id) sounds[v]=nil end
+end
+-- Play once per listener. Do not rebroadcast audio from every nearby client.
+local function SaspAudio(active)
+    for v in pairs(sounds) do
+        if not active[v] or HasSoundFinished(sounds[v]) then stop(v) end
+    end
+    for v in pairs(active) do
+        if not sounds[v] and DoesEntityExist(v) then
+            local id=GetSoundId()
+            if id>=0 then
+                local ok,err=pcall(PlaySoundFromEntity,id,'VEHICLES_HORNS_SIREN_1',v,0,false,0)
+                if not ok then
+                    ReleaseSoundId(id)
+                    error(err)
+                end
+                sounds[v]=id
+            end
+        end
+    end
+end
+AddEventHandler('onClientResourceStop',function(name)
+    if name==GetCurrentResourceName() then SaspAudio({}) end
+end)
+
+local audioFailed=false
+local function updateAudio(active)
+    local ok,err=pcall(SaspAudio,active)
+    if not ok and not audioFailed then
+        print('[agcsup 0.7.2] Siren error, lights still active: '..tostring(err))
+    end
+    audioFailed=not ok
+end
+
 AddTextEntry('AGCSUP', 'State Police Supervisor S-01')
 local function report(msg)
     print('[agcsup] '..msg)
@@ -11,7 +94,7 @@ RegisterCommand('supcheck',function()
         report('agcsup not registered. Check resource startup and vehicles.meta.')
         return
     end
-    print('[agcsup 0.7] Requesting model without spawning')
+    print('[agcsup 0.7.2] Requesting model without spawning')
     RequestModel(model)
     local start = GetGameTimer()
     while not HasModelLoaded(model) and GetGameTimer()-start < 10000 do Wait(50) end
@@ -46,7 +129,7 @@ RegisterCommand('suppattern',function(_,args)
     if not SaspValid(mode) then return report(table.concat(SaspModes,' / ')) end
     TriggerServerEvent('agc_sasp:setPattern',mode)
 end,false)
-RegisterKeyMapping('suppattern','SASP | Cycle supplemental lights','keyboard','')
+
 local hidden=GetResourceKvpInt('hideSaspEffects')==1
 RegisterNetEvent('agc_sasp:switched',function(value)
     report('SASP: '..value..(hidden and ' | /supvisuals on to show lights' or ''))
@@ -61,7 +144,7 @@ end,false)
 RegisterCommand('supstatus',function()
     local v=GetVehiclePedIsIn(PlayerPedId(),false)
     if v==0 or GetEntityModel(v)~=model then return report('Enter agcsup first.') end
-    report(('0.7.1 | %s | %s | hidden=%s | native=%s'):format(SaspControl(v),modeOf(v),tostring(hidden),tostring(IsVehicleSirenOn(v))))
+    report(('0.7.2 | %s | %s | hidden=%s | native=%s'):format(SaspControl(v),modeOf(v),tostring(hidden),tostring(IsVehicleSirenOn(v))))
 end,false)
 local nearby={}
 CreateThread(function()
@@ -81,7 +164,7 @@ CreateThread(function()
             end
         end
         nearby=nextList
-        SaspAudio(audio)
+        updateAudio(audio)
         Wait(200)
     end
 end)
@@ -128,3 +211,10 @@ CreateThread(function()
         Wait(active and 0 or 100)
     end
 end)
+
+-- Optional key bindings cannot block the lighting or audio threads.
+for command,label in pairs({suphorn='Horn',suppattern='Cycle supplemental lights'}) do
+    local ok,err=pcall(RegisterKeyMapping,command,'SASP | '..label,'keyboard','')
+    if not ok then print('[agcsup] Key binding unavailable: '..tostring(err)) end
+end
+print('[agcsup 0.7.2] Integrated siren and lights ready')

@@ -67,7 +67,8 @@ function DrawMarker(...)
     if r>b then red=red+1 else blue=blue+1 end
 end
 dofile('registry.lua')
-dofile('siren.lua')
+SaspAudio=nil
+SaspControl=nil
 dofile('client.lua')
 local set=events['agc_sasp:setPattern']
 set('invalid');assert(car.state[SaspKey]==nil)
@@ -99,3 +100,12 @@ driver=0;disabled=false;now=3520;assert(frame()==0 and not playing and not disab
 driver=6;pressed=true;now=3840;assert(frame()==0 and not playing and not disabled)
 driver=5;hash=1;now=4160;assert(frame()==0 and not disabled)
 print('Driver horn interception, both colors, manual siren, silent lights and exit cleanup passed')
+
+driver=5;hash=123;now=4480;pressed=true
+local play=PlaySoundFromEntity
+function PlaySoundFromEntity() error('simulated audio failure') end
+assert(frame()>0 and not playing)
+pressed=false;now=4800;PlaySoundFromEntity=play
+assert(frame()>0 and playing)
+assert(SaspAudio==nil and SaspControl==nil)
+print('Integrated audio, fault isolation and recovery passed')

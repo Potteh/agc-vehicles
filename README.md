@@ -1,5 +1,7 @@
-# SASP Supervisor S-01 | v0.7.1
+# SASP Supervisor S-01 | v0.7.2
 VVS CyberTruckV base with AGC police conversion. Vehicle assets are unchanged from the working 0.6.0 conversion. Lighting has passed simulated Lua tests and needs a two-client test on FiveM.
+
+The siren and lighting functions now load together in client.lua. Check F8 for the integrated siren startup message.
 
 ## Supplemental lighting
 In agcsup, tap the driver's horn control (default E) to toggle the scripted siren and lights. /supsiren is the command fallback. Use /suphorn for a short horn blast. You can bind it in FiveM. Other vehicles keep their horn controls.
